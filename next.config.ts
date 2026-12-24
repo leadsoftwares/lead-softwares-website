@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["192.168.1.9"],
   images: {
-    domains: [
-      "res.cloudinary.com",       
-    ],
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 88],
   },
 };
 

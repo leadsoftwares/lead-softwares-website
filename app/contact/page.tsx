@@ -1,83 +1,80 @@
-"use client";
-import ContactIMG from "@/public/contact-us.png";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { useEffect } from "react";
-import NavbarTitle from "../about/components/NavbarTitle";
-import Form from "../contact/components/form";
-import FAQPage from "./components/faq-box";
-import { contactCards } from "./data/contact";
+import { ContactForm } from "@/components/forms/contact-form";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
+import { FaqTabs } from "@/components/ui/faq-tabs";
+import { PageHero } from "@/components/ui/page-hero";
+import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-const Contact = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 50);
-  }, []);
+export const metadata = pageMetadata({
+  title: "Contact Lead Softwares",
+  description:
+    "Contact Lead Softwares to discuss your project, ask questions, or get expert guidance on your next digital product.",
+  path: "/contact",
+});
+
+const details = [
+  { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Phone", value: site.phone, href: site.phoneHref },
+  { label: "Office", value: site.office },
+];
+
+export default function ContactPage() {
   return (
-    <div className="w-full overflow-hidden">
-      <NavbarTitle
-        title="Contact Us"
-        src={ContactIMG}
-        width={800}
-        height={800}
-        desc="Need help or have questions about our services? Connect with our team at Lead Softwares — we're here to guide you every step of the way."
+    <>
+      <PageHero
+        title="Talk to our team"
+        text="Need help or have questions about our services? Connect with our team at Lead Softwares. We’re here to guide you every step of the way."
+        blades={[
+          { height: 100, tone: "bg-violet" },
+        ]}
       />
 
-      <div className="bg-bg lg:px-15 py-10 md:py-20 lg:py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="px-4 mt-4 md:mb-30 flex gap-10 flex-col lg:flex-row"
-        >
-          {contactCards.map((card) => (
-            <div
-              key={card.id}
-              className="bg-white rounded-2xl shadow-xl w-full md:w-100 py-10 text-center mx-auto"
-            >
-              <div className="w-16 h-16 rounded-full bg-blue-500 mx-auto mb-2 flex items-center justify-center">
-                <Image src={card.icon} alt={card.icon} />
-              </div>
-              <h2 className="font-extrabold text-2xl mb-4">{card.title}</h2>
-              <p className="text-text mb-4">{card.text}</p>
-              <p className="text-black font-bold wrap-break-word px-10 md:px-20">
-                {card.info}
-              </p>
-            </div>
+      <section className="shell pt-16 lg:pt-24">
+        <dl className="grid gap-10 md:grid-cols-3">
+          {details.map((detail, i) => (
+            <Reveal key={detail.label} delay={i * 0.1} className="border-t border-line pt-6">
+              <dt className="text-slate">{detail.label}</dt>
+              <dd className="mt-2 text-xl font-semibold tracking-[-0.02em] break-words md:text-2xl">
+                {detail.href ? (
+                  <a href={detail.href} className="link-draw hover:text-violet">
+                    {detail.value}
+                  </a>
+                ) : (
+                  detail.value
+                )}
+              </dd>
+            </Reveal>
           ))}
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: -100 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-primary text-center text-3xl md:text-5xl lg:text-6xl font-bold"
-        >
-          Have some questions?
-        </motion.div>
-        <div className="mt-20 flex md:gap-20 flex-col lg:flex-row">
-          <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:w-[50%] h-120 lg:h-125 px-2"
-          >
-            <iframe
-              loading="lazy"
-              className="w-full h-full md:h-full rounded-2xl border-0"
-              src="https://www.google.com/maps?q=30.240904984729816,71.48171433334791&hl=en&z=15&output=embed"
-            ></iframe>
-          </motion.div>
-          <Form />
-        </div>
-      </div>
-      <FAQPage />
-    </div>
-  );
-};
+        </dl>
+      </section>
 
-export default Contact;
+      <section className="section-y">
+        <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SplitHeading className="text-title mb-10">Send us a message</SplitHeading>
+            <ContactForm />
+          </div>
+          <Reveal y={50} className="flex flex-col">
+            <div className="blade-wide min-h-[24rem] flex-1 bg-mist">
+              <iframe
+                title={`Map of ${site.studio}`}
+                src={site.mapSrc}
+                loading="lazy"
+                className="size-full min-h-[24rem] border-0"
+              />
+            </div>
+            <p className="mt-5 text-slate">Our team works from {site.studio}, with clients all around the world.</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section-y bg-white pt-0">
+        <div className="shell">
+          <SplitHeading className="text-title mb-14">Have some questions?</SplitHeading>
+          <FaqTabs />
+        </div>
+      </section>
+    </>
+  );
+}

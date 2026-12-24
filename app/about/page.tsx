@@ -1,108 +1,88 @@
-'use client'
+import { Journey } from "@/components/about/journey";
+import { LogoMarquee } from "@/components/home/logo-marquee";
+import { Reveal } from "@/components/motion/reveal";
+import { SplitHeading } from "@/components/motion/split-heading";
+import { WindowImage } from "@/components/motion/window-image";
+import { ClosingCta } from "@/components/ui/closing-cta";
+import { PageHero } from "@/components/ui/page-hero";
+import { collaborationPoints, whyChooseUs } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-import JourneyScroll from '@/app/about/components/JourneyScroll'
-import SectionBG from '@/public/jpeg/about-us-section-bg.jpg'
-import WhyIMG from '@/public/png/About/Building 2.png'
-import { Check } from 'lucide-react'
-import Image from 'next/image'
-import { useEffect } from 'react'
-import ProjectsLogos from '../../components/project-logos-components'
-import NavbarTitle from './components/NavbarTitle'
-import WhyChooseThree from './components/whychooseus'
-import { ChecksData } from './Data/about'
+export const metadata = pageMetadata({
+  title: "About Lead Softwares",
+  description:
+    "Learn about Lead Softwares, our mission, and the team building scalable digital products for modern businesses.",
+  path: "/about",
+});
 
-const About = () => {
-	useEffect(() => {
-		window.scrollTo(0, 0)
-		setTimeout(() => {
-			window.scrollTo({ top: 0, behavior: 'smooth' })
-		}, 50)
-	}, [])
-	return (
-		<div className='w-full overflow-hidden'>
-			<NavbarTitle
-				title='About Us'
-				desc="We build digital solutions that simplify, scale, and succeed — that's Lead Softwares."
-				bgSrc="url('https://res.cloudinary.com/db0mj1uoe/image/upload/v1761631866/Website/Banners/About_Us_e0ivvp.png')"
-				className='relative max-h-[70vh]'
-			/>
-			<WhyChooseThree />
-			<JourneyScroll />
-			<div
-				style={{
-					backgroundImage: `url(${SectionBG.src})`,
-					backgroundSize: 'cover',
-					backgroundPosition: 'center',
-				}}
-				className='relative w-full h-[40vh] md:h-[60vh] flex items-center justify-center'
-			>
-				<div className='relative z-10 text-center text-black px-6'>
-					<p className='flex items-center justify-center gap-2 mb-3 bg-blue-800 text-white w-30 py-2 rounded-md mx-auto'>
-						<span className='h-2 w-2 bg-white rounded'></span>
-						<span className='font-medium tracking-wider uppercase text-sm'>
-							About Us
-						</span>
-					</p>
-					<h2 className='text-3xl md:text-6xl font-bold leading-tight space-y-2'>
-						<span className='block'>Discover who we are</span>
-						<span className='block'>what drives us every day</span>
-					</h2>
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        title="Digital solutions that simplify, scale, and succeed"
+        text="Discover who we are and what drives us every day: passion, innovation, and a commitment to making a positive impact."
+        blades={[
+          { height: 72, src: "/about/team-review.jpg", position: "45% 50%" },
+          { height: 100, src: "/about/team-planning.jpg", position: "52% 50%" },
+        ]}
+      />
 
-					<p className='mt-4 text-zinc-500 md:text-lg font-medium'>
-						We&apos;re driven by passion, innovation, and a commitment to making
-						a positive impact
-					</p>
-				</div>
-			</div>
-			<div className='text-white md:pb-20'>
-				<div className='bg-[#edf3ff] mx-auto md:w-[66vw] flex flex-col gap-12 px-8 py-8 md:px-12'>
-					<div className='w-full flex justify-center'>
-						<Image
-							src={WhyIMG}
-							alt='Why collaborate with us'
-							className='object-contain'
-							priority
-						/>
-					</div>
-					<div className='w-full'>
-						<p className='text-zinc-800 font-bold text-2xl mb-3'>
-							Why you need to Collaborate with Us?
-						</p>
-						<div className='space-y-4 text-zinc-500 font-medium'>
-							<p className='block md:hidden'>
-								We deliver innovative, tailored IT solutions that drive your
-								business growth. Our expert team combines technology and
-								experience to create scalable, seamless, and results-driven
-								outcomes.
-							</p>
-							<p className='hidden md:block'>
-								We offer unparalleled expertise and innovative IT solutions
-								tailored to meet the unique needs of your business. Our team of
-								professionals combines cutting-edge technology with years of
-								experience to deliver results that drive success and growth. We
-								prioritize understanding your objectives and challenges to
-								provide customized, scalable solutions that ensure seamless
-								integration and sustainable outcomes.
-							</p>
-						</div>
-						<div className='w-full h-[1px] bg-zinc-200 my-6' />
-						<div className='grid grid-cols-1 sm:grid-cols-2 gap-y-4 max-w-md'>
-							{ChecksData.map((item, i) => (
-								<div key={i} className='flex items-center gap-3'>
-									<div className='bg-blue-800 p-0.5 rounded'>
-										<Check className='text-white w-4 h-4' />
-									</div>
-									<p className='text-zinc-500 font-medium'>{item}</p>
-								</div>
-							))}
-						</div>
-					</div>
-				</div>
-			</div>
-			{/* <Team /> */}
-			<ProjectsLogos />
-		</div>
-	)
+      <section className="section-y">
+        <div className="shell">
+          <SplitHeading className="text-title max-w-[20ch]">
+            Your business with reliable and future-ready IT solutions
+          </SplitHeading>
+          <div className="mt-16 grid gap-x-16 gap-y-14 sm:grid-cols-2 lg:mt-24 lg:gap-x-28">
+            {whyChooseUs.map((reason, i) => (
+              <Reveal key={reason.title} delay={(i % 2) * 0.12} className="flex gap-7">
+                <span
+                  aria-hidden
+                  className={`blade w-8 flex-none self-stretch ${["bg-lilac", "bg-[#b9aaf0]", "bg-iris", "bg-violet"][i]}`}
+                />
+                <div className="py-3">
+                  <h3 className="text-2xl md:text-[1.85rem]">{reason.title}</h3>
+                  <p className="mt-3 max-w-[42ch] text-slate">{reason.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Journey />
+
+      <section className="section-y">
+        <div className="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
+          <WindowImage
+            src="/about/team-planning.jpg"
+            alt="People around a table comparing plans on laptops and a tablet"
+            sizes="(min-width: 1024px) 45vw, 92vw"
+            className="blade-wide aspect-[4/3]"
+          />
+          <div>
+            <SplitHeading className="text-title">Why collaborate with us?</SplitHeading>
+            <Reveal>
+              <p className="mt-7 max-w-[56ch] text-slate">
+                We offer unparalleled expertise and innovative IT solutions tailored to meet the unique needs of your
+                business. Our team of professionals combines cutting-edge technology with years of experience to deliver
+                results that drive success and growth. We prioritize understanding your objectives and challenges to
+                provide customized, scalable solutions that ensure seamless integration and sustainable outcomes.
+              </p>
+              <ul className="mt-9 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+                {collaborationPoints.map((point) => (
+                  <li key={point} className="flex items-center gap-3.5 font-medium">
+                    <span aria-hidden className="blade h-5 w-[9px] flex-none bg-violet" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <LogoMarquee />
+      <ClosingCta />
+    </>
+  );
 }
-
-export default About

@@ -1,153 +1,315 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-}
+/* ------------------------------------------------------------------
+   Lead Softwares design tokens
 
-/* Disable smooth scroll on mobile */
-@media (max-width: 768px) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* @theme directive is from Tailwind CSS v4 - ignore unknown at-rule warning */
-/* stylelint-disable-next-line at-rule-no-unknown -- Tailwind CSS v4 @theme directive */
+   Everything is drawn from the logo: its ink and violet, its tall
+   blade (the "l") and its dot. Blade = a window onto our work.
+   Dot = the thing you can act on, so marigold is reserved for it.
+------------------------------------------------------------------- */
 @theme {
-  --color-primary: #321270;
-  --color-text: #7b88a8;
-  --color-white: #ffffff;
-  --color-bg: #f4f6fb;
-  --color-blue: #4299e1;
-  --color-bgGradient: linear-gradient(
-    to bottom right,
-    #ffedf9 40%,
-    #dadaff 60%
-  );
+  --color-ink: #19232d;
+  --color-violet: #321376;
+  --color-iris: #5b33d6;
+  --color-lilac: #ddd5f8;
+  --color-mist: #f4f2fc;
+  --color-slate: #54606d;
+  --color-line: #e3dff2;
+  --color-dot: #ffb52e;
+  --color-alert: #b3261e;
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-lead: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 26rem;
 }
 
-/* Global placeholder styling */
-input::placeholder,
-textarea::placeholder,
-select::placeholder {
-  color: rgb(184, 184, 184);
-  opacity: 1;
-}
-
-/* Global field border styling */
-input,
-textarea,
-select {
-  border-color: #e2e8f0;
-}
-
-
-::-webkit-scrollbar {
-  width: 5px;
-  height: 8px;
-  display: none;
-}
-
-::-webkit-scrollbar-track {
-  border-radius: 10px;
-  display: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-@keyframes blink {
-  0%,
-  50%,
-  100% {
-    opacity: 1;
+@layer base {
+  html {
+    background: #fff;
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
   }
-  25%,
-  75% {
-    opacity: 0;
-  }
-}
 
-.animate-blink {
-  animation: blink 1s step-start infinite;
-}
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-@keyframes scroll-up {
-  0% {
-    transform: translateY(0);
+  h1,
+  h2,
+  h3 {
+    font-stretch: 116%;
+    font-weight: 640;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
-  100% {
-    transform: translateY(-50%);
-  }
-}
 
-@keyframes scroll-down {
-  0% {
-    transform: translateY(-50%);
+  h3 {
+    letter-spacing: -0.02em;
+    line-height: 1.18;
   }
-  100% {
-    transform: translateY(0);
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  label[for] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-iris);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-dot);
+    color: var(--color-ink);
   }
 }
 
-.animate-scroll-up {
-  animation: scroll-up 30s linear infinite;
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-.animate-scroll-down {
-  animation: scroll-down 30s linear infinite;
+@utility shell {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
+@utility section-y {
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+
+/* Type scale */
+@utility text-display {
+  font-size: clamp(2.6rem, 6.1vw, 6rem);
+  line-height: 0.99;
+}
+@utility text-title {
+  font-size: clamp(2.1rem, 4.5vw, 4.25rem);
+}
+@utility text-lead {
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  line-height: 1.55;
+}
+
+/* The blade: the exact silhouette of the "l" in the logo. Oversized radii
+   are scaled down by the browser, so any tall box becomes the letter. */
+@utility blade {
+  border-radius: 60px 999px 60px 999px;
+  overflow: hidden;
+}
+/* The same corner logic for landscape pictures */
+@utility blade-wide {
+  border-radius: 14px clamp(48px, 8vw, 120px) 14px clamp(48px, 8vw, 120px);
+  overflow: hidden;
+}
+@utility blade-soft {
+  border-radius: 10px 44px 10px 44px;
+  overflow: hidden;
+}
+
+/* The dot */
+@utility dot {
+  display: inline-block;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--color-dot);
+}
+
+/* Text that must not flash before its line reveal starts. The animation is
+   a safety net: if scripts never run, the text still appears. */
+.js [data-split] {
+  visibility: hidden;
+  animation: failsafe 0s linear 3.5s forwards;
+}
+@keyframes failsafe {
+  to {
+    visibility: visible;
   }
-  100% {
-    transform: translateX(-50%);
+}
+.split-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* Buttons: the dot grows until it fills the whole button */
+@layer components {
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.95rem 1.6rem 0.95rem 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: color 0.45s var(--ease-lead), border-color 0.45s var(--ease-lead);
+  }
+  .btn::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--color-dot);
+    z-index: -1;
+    transition: transform 0.7s var(--ease-lead);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: scale(64);
+  }
+  .btn-primary {
+    background: var(--color-violet);
+    color: #fff;
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--color-violet);
+  }
+  .btn-outline {
+    border: 1.5px solid var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    color: var(--color-ink);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-dot);
+  }
+  .btn:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  /* Underline that draws itself */
+  .link-draw {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px;
+    transition: background-size 0.5s var(--ease-lead);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible,
+  .link-draw[aria-current="page"] {
+    background-size: 100% 1.5px;
+  }
+
+  /* Client logos are single-colour artwork, so they are painted as masks */
+  .logo-mask {
+    background: var(--color-violet);
+    mask: var(--logo) center / contain no-repeat;
+    -webkit-mask: var(--logo) center / contain no-repeat;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-speed, 38s) linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    border: 1.5px solid transparent;
+    border-radius: 14px;
+    background: var(--color-mist);
+    padding: 0.9rem 1.1rem;
+    color: var(--color-ink);
+    transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+  }
+  .field::placeholder {
+    color: #7a8490;
+  }
+  .field:hover {
+    border-color: var(--color-lilac);
+  }
+  .field:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--color-iris);
+    box-shadow: 0 0 0 4px rgb(91 51 214 / 0.14);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-alert);
+    background: #fff;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23321376' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
   }
 }
 
-@keyframes marquee2 {
-  0% {
-    transform: translateX(-50%);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  100% {
-    transform: translateX(0);
+  .js [data-split] {
+    visibility: visible;
   }
 }
 
-.animate-marquee {
-  animation: marquee 25s linear infinite;
+/* Route change */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: var(--color-lilac);
+  animation: curtain 0.95s var(--ease-lead) forwards;
 }
-.animate-marquee2 {
-  animation: marquee2 60s linear infinite;
-  display: inline-flex;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-.animate-marquee2:hover {
-  animation-play-state: paused;
-}
-
-/* hero Gallery Component */
-.tp-hero-gallery-item img {
-  transition: transform 0.4s ease;
-}
-.tp-hero-gallery-item img:hover {
-  transform: scale(1.05);
-}
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 0 0 round 0 0 0 0);
   }
-  50% {
-    transform: translateY(-10px);
+  to {
+    clip-path: inset(0 0 100% 0 round 0 0 50vw 0);
+    visibility: hidden;
   }
-}
-.animate-float {
-  animation: float 6s ease-in-out infinite;
 }

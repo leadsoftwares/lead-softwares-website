@@ -1,40 +1,29 @@
 {
   "name": "lead-softwares",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@reduxjs/toolkit": "^2.12.0",
-    "@tabler/icons-react": "^3.46.0",
-    "axios": "^1.19.0",
-    "firebase": "^12.17.1",
     "gsap": "^3.15.0",
+    "lenis": "^1.3.0",
     "lucide-react": "^1.31.0",
     "motion": "^13.1.0",
     "next": "^16.3.1",
-    "next-images": "^1.8.5",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-hook-form": "^7.85.0",
-    "react-phone-input-2": "^2.15.1",
-    "react-redux": "^9.3.0",
-    "react-select": "^5.10.2",
-    "react-select-country-list": "^2.2.3",
-    "swiper": "^14.1.0"
+    "react-hook-form": "^7.85.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/react-select-country-list": "^2.2.3",
-    "@types/swiper": "^6.0.0",
     "eslint": "^9",
     "eslint-config-next": "^16.3.1",
     "tailwindcss": "^4.3.3",
