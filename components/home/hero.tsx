@@ -82,7 +82,7 @@ export function Hero() {
                 </span>
               </span>
               <span className="block overflow-clip pb-[0.2em] -mb-[0.2em]">
-                <span data-line className="flex items-baseline text-violet">
+                <span data-line className="flex items-baseline text-blue">
                   <span className="relative inline-block [clip-path:inset(-0.1em_-100vw_-0.2em_-1em)]">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <motion.span
@@ -117,7 +117,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <p data-late className="text-lead mt-8 max-w-[46ch] text-slate">
+          <p data-late className="mt-7 max-w-[48ch] text-slate">
             Let us take care of your IT challenges so you can focus on achieving your goals. Seamless technology, smarter
             solutions, and dedicated support, all in one place.
           </p>
@@ -155,7 +155,7 @@ export function Hero() {
           <Link
             data-hero-dot
             href="/portfolio"
-            className="dot group absolute right-0 bottom-0 grid aspect-square w-[27%] max-w-40 place-items-center text-center"
+            className="group absolute right-0 bottom-0 grid aspect-square w-[27%] max-w-40 place-items-center rounded-full bg-black text-center text-white transition-colors duration-500 hover:bg-neutral-800 focus-visible:bg-neutral-800"
           >
             <span className="text-[clamp(0.8rem,1.15vw,1.05rem)] leading-tight font-semibold transition-transform duration-500 ease-lead group-hover:scale-110">
               See our

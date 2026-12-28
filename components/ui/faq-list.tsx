@@ -28,8 +28,8 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
                   {faq.question}
                 </span>
                 <span
-                  className={`grid size-9 flex-none place-items-center rounded-full transition-colors duration-500 ${
-                    isOpen ? "bg-dot" : "bg-mist group-hover:bg-lilac"
+                  className={`grid size-9 flex-none place-items-center rounded-full transition-colors duration-500 group-hover:bg-neutral-800 ${
+                    isOpen ? "bg-blue text-white" : "bg-mist group-hover:text-white"
                   }`}
                 >
                   <Plus

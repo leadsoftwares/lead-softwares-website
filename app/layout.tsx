@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Analytics } from "@/components/layout/analytics";
 import { Footer } from "@/components/layout/footer";
@@ -9,12 +9,10 @@ import { site } from "@/data/site";
 import { shareImage } from "@/lib/seo";
 import "./globals.css";
 
-const mona = localFont({
-  src: "./fonts/mona-sans-latin.woff2",
-  weight: "200 900",
-  variable: "--font-mona",
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
 export const metadata: Metadata = {
@@ -71,7 +69,7 @@ const organization = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={mona.variable} suppressHydrationWarning>
+    <html lang="en" className={plusJakarta.variable} suppressHydrationWarning>
       <body>
         <script
           // Lets CSS hide text that is about to animate in, only when scripts run.
@@ -86,7 +84,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         />
         <a
           href="#main"
-          className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-dot px-5 py-3 font-semibold focus:translate-y-0"
+          className="fixed top-3 left-3 z-[100] inline-flex h-11 -translate-y-24 items-center justify-center rounded-full bg-black px-6 text-[0.9375rem] leading-none font-semibold text-white focus:translate-y-0"
         >
           Skip to content
         </a>

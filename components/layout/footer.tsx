@@ -39,7 +39,7 @@ export function Footer() {
       <div className="shell grid gap-14 pt-20 pb-14 md:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.8fr_1.1fr] lg:pt-28">
         <div>
           <Image src="/brand/logo-ink.png" alt={site.name} width={760} height={249} className="h-14 w-auto" />
-          <p className="mt-6 max-w-[40ch] text-slate">
+          <p className="mt-6 max-w-[40ch] text-[0.9375rem] text-slate">
             Lead Softwares builds cutting-edge digital platforms that help businesses adapt, grow, and lead in the
             digital era. We focus on technology that delivers value, efficiency, and long-lasting impact.
           </p>
@@ -51,7 +51,7 @@ export function Footer() {
         ].map((group) => (
           <nav key={group.title} aria-label={group.title}>
             <h2 className="text-lg tracking-[-0.01em]">{group.title}</h2>
-            <ul className="mt-5 space-y-3 text-slate">
+            <ul className="mt-5 space-y-3 text-[0.9375rem] text-slate">
               {group.links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="link-draw hover:text-violet">
@@ -65,7 +65,7 @@ export function Footer() {
 
         <div>
           <h2 className="text-lg tracking-[-0.01em]">Talk to us</h2>
-          <address className="mt-5 space-y-3 text-slate not-italic">
+          <address className="mt-5 space-y-3 text-[0.9375rem] text-slate not-italic">
             <p>
               <a href={`mailto:${site.email}`} className="link-draw hover:text-violet">
                 {site.email}
@@ -86,7 +86,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${site.name} on ${social.label} (opens in a new tab)`}
-                  className="grid size-11 place-items-center rounded-full bg-white text-violet transition-colors duration-300 hover:bg-dot hover:text-ink"
+                  className="grid size-11 place-items-center rounded-full bg-white text-black transition-colors duration-300 hover:bg-neutral-800 hover:text-white"
                 >
                   <svg viewBox="0 0 26 26" width="22" height="22" fill="currentColor" aria-hidden>
                     <path d={social.path} transform={social.label === "Instagram" ? "translate(1 1)" : undefined} />

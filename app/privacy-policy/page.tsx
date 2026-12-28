@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
                 {section.blocks.map((block, j) => {
                   if (block.type === "list") {
                     return (
-                      <ul key={j} className="list-disc space-y-2 pl-6 marker:text-violet">
+                      <ul key={j} className="list-disc space-y-2 pl-6 marker:text-blue">
                         {block.items.map((item) => (
                           <li key={item}>{item}</li>
                         ))}

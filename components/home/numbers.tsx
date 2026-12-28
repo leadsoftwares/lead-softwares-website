@@ -20,7 +20,7 @@ export function Numbers() {
           {stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.08} className="flex flex-col-reverse justify-end">
               <dt className="mt-3 max-w-[18ch] text-slate">{stat.label}</dt>
-              <dd className="text-[clamp(3.4rem,8vw,7.25rem)] leading-[0.9] font-[620] tracking-[-0.05em] text-violet [font-stretch:120%]">
+              <dd className="text-[clamp(3.4rem,8vw,7.25rem)] leading-[0.9] font-[650] tracking-[-0.04em] text-ink">
                 <Counter value={stat.value} />
               </dd>
             </Reveal>

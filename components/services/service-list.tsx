@@ -37,7 +37,7 @@ export function ServiceList() {
               {service.text}
             </p>
             <div data-cell>
-              <Link href="/consultation" className="btn btn-outline bg-white" aria-label={`Ask about ${service.title.toLowerCase()}`}>
+              <Link href="/consultation" className="btn btn-outline" aria-label={`Ask about ${service.title.toLowerCase()}`}>
                 Ask about this
               </Link>
             </div>

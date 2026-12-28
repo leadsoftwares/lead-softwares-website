@@ -35,12 +35,12 @@ export function NeatployFeature() {
           {neatploy.name}
         </SplitHeading>
         <Reveal>
-          <p className="mt-2 text-lg font-medium text-violet">{neatploy.kind}, built by Lead Softwares</p>
+          <p className="mt-2 text-lg font-medium text-blue">{neatploy.kind}, built by Lead Softwares</p>
           <p className="mt-6 max-w-[48ch] text-slate">{neatploy.summary}</p>
           <ul className="mt-7 space-y-3">
             {neatploy.highlights.map((item) => (
               <li key={item} className="flex gap-3.5">
-                <span aria-hidden className="blade mt-[0.3em] h-4 w-[7px] flex-none bg-violet" />
+                <span aria-hidden className="blade mt-[0.3em] h-4 w-[7px] flex-none bg-blue" />
                 <span>{item}</span>
               </li>
             ))}

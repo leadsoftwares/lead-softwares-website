@@ -88,8 +88,8 @@ function FileDrop({
           setOver(false);
           onChange(event.dataTransfer.files[0] ?? null);
         }}
-        className={`flex min-h-36 flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed px-6 py-8 text-center transition-colors duration-300 focus-within:border-iris ${
-          error ? "border-alert" : over ? "border-iris bg-lilac/40" : "border-lilac bg-mist hover:border-iris"
+        className={`flex min-h-36 flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed px-6 py-8 text-center transition-colors duration-300 focus-within:border-blue ${
+          error ? "border-alert" : over ? "border-blue bg-blue/5" : "border-lilac bg-mist hover:border-blue"
         }`}
       >
         <input
@@ -108,7 +108,7 @@ function FileDrop({
           </>
         ) : (
           <>
-            <UploadCloud aria-hidden className="text-violet" />
+            <UploadCloud aria-hidden className="text-blue" />
             <span className="font-medium">Drop a file here, or browse</span>
             <span className="text-sm text-slate">{hint}</span>
           </>
@@ -381,7 +381,7 @@ export function CareerForm() {
             };
             return (
               <FieldFrame id={skillId} label="Your skills" error={fieldState.error?.message}>
-                <div className="flex gap-3">
+                <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                   <input
                     id={skillId}
                     type="text"
@@ -401,9 +401,9 @@ export function CareerForm() {
                   <button
                     type="button"
                     onClick={add}
-                    className="flex flex-none items-center gap-2 rounded-[14px] bg-violet px-5 font-semibold text-white transition-colors hover:bg-iris"
+                    className="btn btn-primary"
                   >
-                    <Plus size={18} aria-hidden /> Add
+                    <Plus size={17} aria-hidden /> Add
                   </button>
                 </div>
                 <ul className="mt-4 flex flex-wrap gap-2">

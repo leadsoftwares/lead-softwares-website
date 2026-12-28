@@ -21,7 +21,7 @@ export function FaqTabs() {
             type="button"
             aria-pressed={active === i}
             onClick={() => setActive(i)}
-            className={`relative flex-none rounded-full px-5 py-2.5 text-left text-lg font-medium transition-colors duration-300 lg:rounded-none lg:px-0 lg:py-3 lg:pl-8 ${
+            className={`relative inline-flex h-11 flex-none items-center rounded-full px-6 text-left text-[0.9375rem] leading-none font-semibold transition-colors duration-300 lg:block lg:h-auto lg:rounded-none lg:px-0 lg:py-3 lg:pl-8 lg:text-lg lg:leading-normal lg:font-medium ${
               active === i ? "bg-mist text-ink lg:bg-transparent" : "text-slate hover:text-violet"
             }`}
           >

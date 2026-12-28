@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "light" | "outline";
+  variant?: "primary" | "outline";
   className?: string;
 };
 

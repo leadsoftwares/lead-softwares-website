@@ -37,7 +37,7 @@ export function Journey() {
       <div className="shell grid gap-14 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SplitHeading className="text-title">Our journey</SplitHeading>
-          <p className="mt-6 text-lg text-slate">5+ years of experience</p>
+          <p className="mt-6 text-slate">5+ years of experience</p>
         </div>
         <ol className="relative space-y-16 pl-10 sm:pl-16 lg:space-y-24">
           <li aria-hidden data-line className="absolute top-3 bottom-3 left-[7px] w-[3px] list-none bg-lilac">
@@ -46,7 +46,7 @@ export function Journey() {
           </li>
           {journey.map((milestone) => (
             <li key={milestone.date} data-milestone>
-              <p className="text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none font-[620] tracking-[-0.04em] text-violet [font-stretch:116%]">
+              <p className="text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none font-[650] tracking-[-0.035em] text-violet">
                 {milestone.date}
               </p>
               <h3 className="mt-4 text-2xl">{milestone.title}</h3>

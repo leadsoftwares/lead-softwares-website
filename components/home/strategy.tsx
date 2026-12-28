@@ -8,7 +8,7 @@ import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 
 const bars = [
   { height: "h-[38%]", tone: "bg-lilac" },
-  { height: "h-[56%]", tone: "bg-[#b9aaf0]" },
+  { height: "h-[56%]", tone: "bg-gray-400" },
   { height: "h-[77%]", tone: "bg-iris" },
   { height: "h-full", tone: "bg-violet" },
 ];

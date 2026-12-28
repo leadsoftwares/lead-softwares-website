@@ -45,11 +45,12 @@ export function ClosingCta({
           <div data-leaf className="blade h-[52%] w-20 bg-white/8 lg:w-28" />
           <div data-leaf className="blade h-[74%] w-20 bg-white/12 lg:w-28" />
           <div data-leaf className="blade h-full w-20 bg-white/18 lg:w-28" />
+          <span data-leaf className="dot mb-14 size-10 lg:size-12" />
         </div>
         <div className="relative max-w-[42rem]">
           <SplitHeading className="text-title">{title}</SplitHeading>
           <p className="text-lead mt-6 max-w-[46ch] text-white/85">{text}</p>
-          <ButtonLink href={href} variant="light" className="mt-10">
+          <ButtonLink href={href} variant="outline" className="mt-10 border-white hover:border-white focus-visible:border-white">
             {action}
           </ButtonLink>
         </div>

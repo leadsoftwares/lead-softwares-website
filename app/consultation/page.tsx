@@ -20,7 +20,7 @@ export default function ConsultationPage() {
             Let&rsquo;s discuss your project
           </SplitHeading>
           <Reveal delay={0.25}>
-            <p className="text-lead mt-7 max-w-[42ch] text-slate">
+            <p className="mt-7 max-w-[44ch] text-slate">
               Schedule a free consultation. Tell us what you want to accomplish and we will take it from there.
             </p>
             <ol className="mt-12 space-y-7">
@@ -47,7 +47,7 @@ export default function ConsultationPage() {
             </p>
           </Reveal>
         </div>
-        <Reveal delay={0.35} y={60} className="blade-wide bg-white p-6 shadow-[0_30px_90px_-40px_rgba(50,19,118,0.35)] sm:p-10 lg:p-14">
+        <Reveal delay={0.35} y={60} className="blade-wide bg-white p-6 shadow-[0_30px_90px_-40px_rgba(0,0,0,0.22)] sm:p-10 lg:p-14">
           <ConsultationForm />
         </Reveal>
       </div>

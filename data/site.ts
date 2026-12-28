@@ -142,13 +142,13 @@ export const testimonials = [
     quote:
       "Working with Lead Softwares was a great experience from start to finish. They understood our business, turned our ideas into a complete digital platform, and delivered a solution that makes Solabran look as professional online as we are in the solar industry. Their attention to detail and commitment to quality really stood out.",
     name: "Jamie Brandon",
-    role: "CEO",
+    role: "CEO - Solabran",
   },
   {
     quote:
-      "Partnering with Lead Softwares was a seamless experience from start to finish. They took the time to truly understand our business, transforming our concept into a robust digital platform, Barq-e-Shop, that perfectly reflects Al-Berq’s reputation in the switchgear industry. Their attention to detail, technical precision, and commitment to quality made all the difference.",
+      "Partnering with Lead Softwares was a seamless experience from start to finish. They took the time to truly understand our business, transforming our concept into a robust digital platform, Barq-e-Shop, that perfectly reflects Al-Barq’s reputation in the switchgear industry. Their attention to detail, technical precision, and commitment to quality made all the difference.",
     name: "Farhan Nadeem",
-    role: "COO",
+    role: "COO - Al-Barq",
     photo: "/about/farhan-nadeem.jpg",
   },
   {

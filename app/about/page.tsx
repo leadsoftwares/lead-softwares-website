@@ -37,7 +37,7 @@ export default function AboutPage() {
               <Reveal key={reason.title} delay={(i % 2) * 0.12} className="flex gap-7">
                 <span
                   aria-hidden
-                  className={`blade w-8 flex-none self-stretch ${["bg-lilac", "bg-[#b9aaf0]", "bg-iris", "bg-violet"][i]}`}
+                  className={`blade w-8 flex-none self-stretch ${["bg-lilac", "bg-gray-400", "bg-iris", "bg-violet"][i]}`}
                 />
                 <div className="py-3">
                   <h3 className="text-2xl md:text-[1.85rem]">{reason.title}</h3>
@@ -71,7 +71,7 @@ export default function AboutPage() {
               <ul className="mt-9 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {collaborationPoints.map((point) => (
                   <li key={point} className="flex items-center gap-3.5 font-medium">
-                    <span aria-hidden className="blade h-5 w-[9px] flex-none bg-violet" />
+                    <span aria-hidden className="blade h-5 w-[9px] flex-none bg-blue" />
                     {point}
                   </li>
                 ))}

@@ -55,7 +55,7 @@ export function PageHero({ title, text, blades, children }: Props) {
           </SplitHeading>
           <div data-split>
             <div data-late>
-              <p className="text-lead mt-7 max-w-[50ch] text-slate">{text}</p>
+              <p className="mt-7 max-w-[50ch] text-slate">{text}</p>
               {children && <div className="mt-9">{children}</div>}
             </div>
           </div>
@@ -82,7 +82,7 @@ export function PageHero({ title, text, blades, children }: Props) {
               </div>
             </div>
           ))}
-          <span data-hero-dot className="dot size-14 flex-none sm:size-20 lg:size-24" />
+          <span data-hero-dot className="inline-block size-14 flex-none rounded-full bg-black sm:size-20 lg:size-24" />
         </div>
       </div>
     </section>

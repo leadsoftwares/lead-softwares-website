@@ -5,13 +5,13 @@ import { gsap, MOTION_OK, useGsap } from "@/lib/gsap";
 
 const heights = [26, 38, 50, 62, 74, 87, 100];
 const tones = [
-  "bg-lilac/50",
-  "bg-lilac/70",
-  "bg-lilac",
-  "bg-[#bcaef0]",
-  "bg-[#9077e6]",
-  "bg-iris",
-  "bg-violet",
+  "bg-gray-200/70",
+  "bg-gray-200",
+  "bg-gray-300",
+  "bg-gray-400",
+  "bg-gray-500",
+  "bg-gray-700",
+  "bg-black",
 ];
 
 /** Blades rise as you reach the end of the page; the last one completes the logo. */

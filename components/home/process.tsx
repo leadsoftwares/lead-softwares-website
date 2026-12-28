@@ -52,7 +52,7 @@ export function Process() {
               stroke="var(--color-violet)"
               strokeWidth="3"
             />
-            <circle data-runner cx="0" cy="0" r="15" fill="var(--color-dot)" />
+            <circle data-runner cx="0" cy="0" r="15" fill="var(--color-blue)" />
           </svg>
           <ol className="grid gap-12 lg:grid-cols-3 lg:gap-14">
             {processSteps.map((step, i) => (

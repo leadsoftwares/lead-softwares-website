@@ -66,7 +66,7 @@ export function Testimonials() {
             id="review-panel"
             role="tabpanel"
             aria-labelledby={`review-tab-${active}`}
-            className="order-1 min-h-[24rem] sm:min-h-[20rem] lg:order-2"
+            className="order-1 min-h-[18rem] sm:min-h-[16rem] lg:order-2"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.figure
@@ -76,7 +76,7 @@ export function Testimonials() {
                 exit={{ opacity: 0, y: -22 }}
                 transition={{ duration: 0.55, ease: easeLead }}
               >
-                <blockquote className="text-[clamp(1.35rem,2.25vw,2.1rem)] leading-[1.36] font-medium tracking-[-0.02em]">
+                <blockquote className="text-[clamp(1.125rem,1.55vw,1.45rem)] leading-[1.55] font-medium tracking-[-0.015em]">
                   &ldquo;{current.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-9 flex items-center gap-4">

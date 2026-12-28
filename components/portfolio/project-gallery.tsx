@@ -29,15 +29,15 @@ export function ProjectGallery() {
                 type="button"
                 aria-pressed={filter === option}
                 onClick={() => setFilter(option)}
-                className={`relative rounded-full px-6 py-2.5 font-medium transition-colors duration-300 ${
-                  filter === option ? "text-white" : "text-slate hover:text-violet"
+                className={`relative inline-flex h-11 items-center justify-center rounded-full px-6 text-[0.9375rem] leading-none font-semibold transition-colors duration-300 ${
+                  filter === option ? "text-white" : "text-slate hover:text-black"
                 }`}
               >
                 {filter === option && (
                   <motion.span
                     layoutId="filter-pill"
                     transition={{ type: "spring", stiffness: 300, damping: 28 }}
-                    className="absolute inset-0 rounded-full bg-violet"
+                    className="absolute inset-0 rounded-full bg-black"
                   />
                 )}
                 <span className="relative">{option}</span>

@@ -83,8 +83,8 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     aria-current={pathname === link.href ? "page" : undefined}
-                    className={`relative block py-2 transition-colors duration-300 hover:text-violet ${
-                      pathname === link.href ? "text-violet" : "text-slate"
+                    className={`relative block py-2 transition-colors duration-300 hover:text-black ${
+                      pathname === link.href ? "text-black" : "text-slate"
                     }`}
                   >
                     {link.label}
@@ -154,7 +154,9 @@ export function Navbar() {
                         href={link.href}
                         onClick={() => setOpenOn(null)}
                         aria-current={pathname === link.href ? "page" : undefined}
-                        className="flex items-center gap-4 py-2 text-[2.1rem] leading-tight font-semibold tracking-[-0.03em] [font-stretch:112%]"
+                        className={`flex items-center gap-4 py-2 text-[2.1rem] leading-tight font-semibold tracking-[-0.03em] transition-colors duration-300 hover:text-black ${
+                          pathname === link.href ? "text-black" : "text-slate"
+                        }`}
                       >
                         {link.label}
                         {pathname === link.href && <span aria-hidden className="dot size-3" />}

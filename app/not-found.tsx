@@ -15,7 +15,7 @@ export default function NotFound() {
           <SplitHeading as="h1" immediate className="text-display max-w-[12ch]">
             This page does not exist
           </SplitHeading>
-          <p className="text-lead mt-7 max-w-[44ch] text-slate">
+          <p className="mt-7 max-w-[46ch] text-slate">
             Error 404. It may have been moved or renamed. Start again from the home page, or tell us what you were
             looking for.
           </p>
@@ -28,7 +28,7 @@ export default function NotFound() {
         </div>
         <div aria-hidden className="flex h-64 items-end gap-5 lg:h-96">
           <div className="blade h-full w-24 rotate-[14deg] bg-violet lg:w-36" />
-          <span className="dot size-20 lg:size-28" />
+          <span className="inline-block size-20 flex-none rounded-full bg-black lg:size-28" />
         </div>
       </div>
     </section>
