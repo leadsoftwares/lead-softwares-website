@@ -1,62 +1,37 @@
-import type { Metadata } from 'next'
+import type { Metadata } from "next";
+import { site } from "@/data/site";
 
-const DEFAULT_SITE_URL = 'https://leadsoftwares.com'
+export const shareImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Lead Softwares: We manage your IT. You handle success.",
+};
 
-export const siteConfig = {
-	name: 'Lead Softwares',
-	siteUrl: process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL,
-	defaultOgImage: {
-		url: '/png/banner-bg.png',
-		width: 1280,
-		height: 720,
-		alt: 'Lead Softwares branded social preview',
-	},
-	description:
-		'Lead Softwares builds custom web, mobile, and business software solutions that help companies grow with smarter technology.',
-	keywords: [
-		'Lead Softwares',
-		'software house',
-		'custom software development',
-		'web development company',
-		'mobile app development',
-		'UI UX design',
-		'business software solutions',
-	],
-}
-
-export function buildPageMetadata({
-	title,
-	description,
-	path = '/',
+export function pageMetadata({
+  title,
+  description,
+  path,
 }: {
-	title: string
-	description: string
-	path?: string
+  title: string;
+  description: string;
+  path: string;
 }): Metadata {
-	const canonicalPath = path === '/' ? '/' : `/${path.replace(/^\/+/, '')}`
-	const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl)
-
-	return {
-		title,
-		description,
-		keywords: siteConfig.keywords,
-		alternates: {
-			canonical: canonicalUrl,
-		},
-		openGraph: {
-			title,
-			description,
-			url: canonicalUrl,
-			siteName: siteConfig.name,
-			type: 'website',
-			locale: 'en_US',
-			images: [siteConfig.defaultOgImage],
-		},
-		twitter: {
-			card: 'summary_large_image',
-			title,
-			description,
-			images: [siteConfig.defaultOgImage.url],
-		},
-	}
+  const url = new URL(path, site.url);
+  return {
+    title,
+    description,
+    keywords: site.keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: site.name,
+      type: "website",
+      locale: "en_US",
+      images: [shareImage],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage.url] },
+  };
 }

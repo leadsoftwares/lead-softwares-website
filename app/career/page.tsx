@@ -1,30 +1,28 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-'use client'
-import CareerImg from '@/public/png/Lead software pages Images/Careers.png'
-import { useEffect } from 'react'
-import NavbarTitle from '../about/components/NavbarTitle'
-import Form from './components/career-form'
+import { CareerForm } from "@/components/forms/career-form";
+import { PageHero } from "@/components/ui/page-hero";
+import { pageMetadata } from "@/lib/seo";
 
-const page = () => {
-	useEffect(() => {
-		window.scrollTo(0, 0)
-		setTimeout(() => {
-			window.scrollTo({ top: 0, behavior: 'smooth' })
-		}, 50)
-	}, [])
+export const metadata = pageMetadata({
+  title: "Careers",
+  description:
+    "Explore career opportunities at Lead Softwares and join a team building thoughtful digital products and software solutions.",
+  path: "/career",
+});
 
-	return (
-		<div className='w-full overflow-hidden select-none'>
-			<NavbarTitle
-				title='Careers'
-				src={CareerImg}
-				desc="Shape the future with us — join Lead Softwares and turn your passion into progress."
-				width={600}
-				height={600}
-			/>
-			<Form />
-		</div>
-	)
+export default function CareerPage() {
+  return (
+    <>
+      <PageHero
+        title="Shape the future with us"
+        text="Join Lead Softwares and turn your passion into progress. Fill in the application below and attach your CV."
+        blades={[
+          { height: 60, tone: "bg-lilac" },
+          { height: 100, src: "/about/team-review.jpg", position: "46% 50%" },
+        ]}
+      />
+      <section className="shell pt-10 pb-28 lg:pt-16">
+        <CareerForm />
+      </section>
+    </>
+  );
 }
-
-export default page
