@@ -6,7 +6,15 @@ import { useId, useState, type ReactNode } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { easeLead, Reveal } from "@/components/motion/reveal";
 import { fileToBase64, postForm } from "@/lib/api";
-import { EMAIL_PATTERN, FieldFrame, NAME_PATTERN, SelectField, TextArea, TextField, validatePhone } from "./fields";
+import {
+  EMAIL_PATTERN,
+  FieldFrame,
+  NAME_PATTERN,
+  SelectField,
+  TextArea,
+  TextField,
+  validatePhone,
+} from "./fields";
 import { FormError, FormSuccess } from "./form-status";
 
 type Values = {
@@ -21,7 +29,13 @@ type Values = {
     gender: string;
   };
   education: { degree: string; institution: string; graduationDate: string }[];
-  experience: { company: string; position: string; startDate: string; endDate: string; description: string }[];
+  experience: {
+    company: string;
+    position: string;
+    startDate: string;
+    endDate: string;
+    description: string;
+  }[];
   skills: string[];
   coverLetter: string;
   cvFile: File | null;
@@ -36,10 +50,25 @@ const CV_TYPES = [
 ];
 const PHOTO_TYPES = ["image/png", "image/jpeg"];
 const emptyEducation = { degree: "", institution: "", graduationDate: "" };
-const emptyExperience = { company: "", position: "", startDate: "", endDate: "", description: "" };
-const notInFuture = (value: string) => new Date(value) <= new Date() || "This date cannot be in the future";
+const emptyExperience = {
+  company: "",
+  position: "",
+  startDate: "",
+  endDate: "",
+  description: "",
+};
+const notInFuture = (value: string) =>
+  new Date(value) <= new Date() || "This date cannot be in the future";
 
-function Section({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
+function Section({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text?: string;
+  children: ReactNode;
+}) {
   return (
     <Reveal>
       <fieldset className="grid gap-8 border-t border-line py-12 lg:grid-cols-[0.55fr_1.45fr] lg:gap-20 lg:py-16">
@@ -89,7 +118,11 @@ function FileDrop({
           onChange(event.dataTransfer.files[0] ?? null);
         }}
         className={`flex min-h-36 flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed px-6 py-8 text-center transition-colors duration-300 focus-within:border-blue ${
-          error ? "border-alert" : over ? "border-blue bg-blue/5" : "border-lilac bg-mist hover:border-blue"
+          error
+            ? "border-alert"
+            : over
+              ? "border-blue bg-blue/5"
+              : "border-lilac bg-mist hover:border-blue"
         }`}
       >
         <input
@@ -104,7 +137,10 @@ function FileDrop({
         {file ? (
           <>
             <span className="font-semibold break-all">{file.name}</span>
-            <span className="text-sm text-slate">{(file.size / 1024 / 1024).toFixed(2)} MB. Choose another to replace it.</span>
+            <span className="text-sm text-slate">
+              {(file.size / 1024 / 1024).toFixed(2)} MB. Choose another to
+              replace it.
+            </span>
           </>
         ) : (
           <>
@@ -118,7 +154,13 @@ function FileDrop({
   );
 }
 
-function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
+function RemoveButton({
+  label,
+  onClick,
+}: {
+  label: string;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
@@ -151,7 +193,15 @@ export function CareerForm() {
   } = useForm<Values>({
     defaultValues: {
       profilePic: null,
-      personalInfo: { firstName: "", lastName: "", email: "", dob: "", phone: "", address: "", gender: "" },
+      personalInfo: {
+        firstName: "",
+        lastName: "",
+        email: "",
+        dob: "",
+        phone: "",
+        address: "",
+        gender: "",
+      },
       education: [emptyEducation],
       experience: [emptyExperience],
       skills: [],
@@ -165,11 +215,16 @@ export function CareerForm() {
   const onSubmit = async (values: Values) => {
     try {
       await postForm("job", {
-        personalInfo: { ...values.personalInfo, phone: values.personalInfo.phone.replace(/\D/g, "") },
+        personalInfo: {
+          ...values.personalInfo,
+          phone: values.personalInfo.phone.replace(/\D/g, ""),
+        },
         education: values.education,
         experience: values.experience,
         skills: values.skills,
-        profilePic: values.profilePic ? await fileToBase64(values.profilePic) : "",
+        profilePic: values.profilePic
+          ? await fileToBase64(values.profilePic)
+          : "",
         cvFile: values.cvFile ? await fileToBase64(values.cvFile) : "",
         coverLetter: values.coverLetter,
       });
@@ -201,20 +256,29 @@ export function CareerForm() {
             label="First name"
             autoComplete="given-name"
             error={personal?.firstName?.message}
-            registration={register("personalInfo.firstName", { required: "Enter your first name", pattern: NAME_PATTERN })}
+            registration={register("personalInfo.firstName", {
+              required: "Enter your first name",
+              pattern: NAME_PATTERN,
+            })}
           />
           <TextField
             label="Last name"
             autoComplete="family-name"
             error={personal?.lastName?.message}
-            registration={register("personalInfo.lastName", { required: "Enter your last name", pattern: NAME_PATTERN })}
+            registration={register("personalInfo.lastName", {
+              required: "Enter your last name",
+              pattern: NAME_PATTERN,
+            })}
           />
           <TextField
             label="Email"
             type="email"
             autoComplete="email"
             error={personal?.email?.message}
-            registration={register("personalInfo.email", { required: "Enter your email", pattern: EMAIL_PATTERN })}
+            registration={register("personalInfo.email", {
+              required: "Enter your email",
+              pattern: EMAIL_PATTERN,
+            })}
           />
           <TextField
             label="Phone"
@@ -222,14 +286,20 @@ export function CareerForm() {
             autoComplete="tel"
             placeholder="+92 300 0000000"
             error={personal?.phone?.message}
-            registration={register("personalInfo.phone", { required: "Enter your phone number", validate: validatePhone })}
+            registration={register("personalInfo.phone", {
+              required: "Enter your phone number",
+              validate: validatePhone,
+            })}
           />
           <TextField
             label="Date of birth"
             type="date"
             autoComplete="bday"
             error={personal?.dob?.message}
-            registration={register("personalInfo.dob", { required: "Enter your date of birth", validate: notInFuture })}
+            registration={register("personalInfo.dob", {
+              required: "Enter your date of birth",
+              validate: notInFuture,
+            })}
           />
           <SelectField
             label="Gender"
@@ -239,7 +309,9 @@ export function CareerForm() {
               { value: "other", label: "Other" },
             ]}
             error={personal?.gender?.message}
-            registration={register("personalInfo.gender", { required: "Choose one option" })}
+            registration={register("personalInfo.gender", {
+              required: "Choose one option",
+            })}
           />
           <div className="sm:col-span-2">
             <TextField
@@ -247,7 +319,9 @@ export function CareerForm() {
               autoComplete="street-address"
               placeholder="Street address, city"
               error={personal?.address?.message}
-              registration={register("personalInfo.address", { required: "Enter your address" })}
+              registration={register("personalInfo.address", {
+                required: "Enter your address",
+              })}
             />
           </div>
           <div className="sm:col-span-2">
@@ -257,8 +331,11 @@ export function CareerForm() {
               rules={{
                 validate: (file) => {
                   if (!file) return true;
-                  if (!PHOTO_TYPES.includes(file.type)) return "Use a PNG or JPG picture";
-                  return file.size <= MAX_SIZE || "Use a picture smaller than 5 MB";
+                  if (!PHOTO_TYPES.includes(file.type))
+                    return "Use a PNG or JPG picture";
+                  return (
+                    file.size <= MAX_SIZE || "Use a picture smaller than 5 MB"
+                  );
                 },
               }}
               render={({ field, fieldState }) => (
@@ -285,12 +362,16 @@ export function CareerForm() {
                 <TextField
                   label="Degree"
                   error={errors.education?.[i]?.degree?.message}
-                  registration={register(`education.${i}.degree`, { required: "Enter your degree" })}
+                  registration={register(`education.${i}.degree`, {
+                    required: "Enter your degree",
+                  })}
                 />
                 <TextField
                   label="Institution"
                   error={errors.education?.[i]?.institution?.message}
-                  registration={register(`education.${i}.institution`, { required: "Enter the institution" })}
+                  registration={register(`education.${i}.institution`, {
+                    required: "Enter the institution",
+                  })}
                 />
                 <TextField
                   label="Graduation date"
@@ -301,12 +382,21 @@ export function CareerForm() {
                     validate: notInFuture,
                   })}
                 />
-                {i > 0 && <RemoveButton label="Remove this education" onClick={() => education.remove(i)} />}
+                {i > 0 && (
+                  <RemoveButton
+                    label="Remove this education"
+                    onClick={() => education.remove(i)}
+                  />
+                )}
               </div>
             </motion.div>
           ))}
         </AnimatePresence>
-        <button type="button" onClick={() => education.append(emptyEducation)} className="btn btn-outline">
+        <button
+          type="button"
+          onClick={() => education.append(emptyEducation)}
+          className="btn btn-outline"
+        >
           Add education
         </button>
       </Section>
@@ -319,12 +409,16 @@ export function CareerForm() {
                 <TextField
                   label="Company"
                   error={errors.experience?.[i]?.company?.message}
-                  registration={register(`experience.${i}.company`, { required: "Enter the company" })}
+                  registration={register(`experience.${i}.company`, {
+                    required: "Enter the company",
+                  })}
                 />
                 <TextField
                   label="Position"
                   error={errors.experience?.[i]?.position?.message}
-                  registration={register(`experience.${i}.position`, { required: "Enter your position" })}
+                  registration={register(`experience.${i}.position`, {
+                    required: "Enter your position",
+                  })}
                 />
                 <TextField
                   label="Start date"
@@ -343,7 +437,8 @@ export function CareerForm() {
                     required: "Enter the end date",
                     validate: (value, form) =>
                       !form.experience[i]?.startDate ||
-                      new Date(value) >= new Date(form.experience[i].startDate) ||
+                      new Date(value) >=
+                        new Date(form.experience[i].startDate) ||
                       "The end date is before the start date",
                   })}
                 />
@@ -354,16 +449,28 @@ export function CareerForm() {
                     error={errors.experience?.[i]?.description?.message}
                     registration={register(`experience.${i}.description`, {
                       required: "Describe your work",
-                      maxLength: { value: 200, message: "Keep it under 200 characters" },
+                      maxLength: {
+                        value: 200,
+                        message: "Keep it under 200 characters",
+                      },
                     })}
                   />
                 </div>
-                {i > 0 && <RemoveButton label="Remove this experience" onClick={() => experience.remove(i)} />}
+                {i > 0 && (
+                  <RemoveButton
+                    label="Remove this experience"
+                    onClick={() => experience.remove(i)}
+                  />
+                )}
               </div>
             </motion.div>
           ))}
         </AnimatePresence>
-        <button type="button" onClick={() => experience.append(emptyExperience)} className="btn btn-outline">
+        <button
+          type="button"
+          onClick={() => experience.append(emptyExperience)}
+          className="btn btn-outline"
+        >
           Add experience
         </button>
       </Section>
@@ -372,15 +479,22 @@ export function CareerForm() {
         <Controller
           control={control}
           name="skills"
-          rules={{ validate: (skills) => skills.length > 0 || "Add at least one skill" }}
+          rules={{
+            validate: (skills) => skills.length > 0 || "Add at least one skill",
+          }}
           render={({ field, fieldState }) => {
             const add = () => {
               const next = skill.trim();
-              if (next && !field.value.includes(next)) field.onChange([...field.value, next]);
+              if (next && !field.value.includes(next))
+                field.onChange([...field.value, next]);
               setSkill("");
             };
             return (
-              <FieldFrame id={skillId} label="Your skills" error={fieldState.error?.message}>
+              <FieldFrame
+                id={skillId}
+                label="Your skills"
+                error={fieldState.error?.message}
+              >
                 <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                   <input
                     id={skillId}
@@ -389,7 +503,9 @@ export function CareerForm() {
                     className="field"
                     placeholder="React, Figma, testing"
                     aria-invalid={Boolean(fieldState.error)}
-                    aria-describedby={fieldState.error ? `${skillId}-error` : undefined}
+                    aria-describedby={
+                      fieldState.error ? `${skillId}-error` : undefined
+                    }
                     onChange={(event) => setSkill(event.target.value)}
                     onKeyDown={(event) => {
                       if (event.key === "Enter") {
@@ -421,7 +537,11 @@ export function CareerForm() {
                         <button
                           type="button"
                           aria-label={`Remove ${item}`}
-                          onClick={() => field.onChange(field.value.filter((value) => value !== item))}
+                          onClick={() =>
+                            field.onChange(
+                              field.value.filter((value) => value !== item),
+                            )
+                          }
                           className="grid size-7 place-items-center rounded-full hover:bg-white"
                         >
                           <X size={15} aria-hidden />
@@ -442,7 +562,9 @@ export function CareerForm() {
             label="Cover letter"
             rows={7}
             error={errors.coverLetter?.message}
-            registration={register("coverLetter", { required: "Write a short cover letter" })}
+            registration={register("coverLetter", {
+              required: "Write a short cover letter",
+            })}
           />
           <Controller
             control={control}
@@ -450,7 +572,8 @@ export function CareerForm() {
             rules={{
               validate: (file) => {
                 if (!file) return "Attach your CV";
-                if (!CV_TYPES.includes(file.type)) return "Use a PDF, DOC, DOCX, or PNG file";
+                if (!CV_TYPES.includes(file.type))
+                  return "Use a PDF, DOC, DOCX, or PNG file";
                 return file.size <= MAX_SIZE || "Use a file smaller than 5 MB";
               },
             }}
@@ -471,7 +594,11 @@ export function CareerForm() {
               body={`${getValues("coverLetter")}\n\nPhone: ${getValues("personalInfo.phone")}\n\nPlease attach your CV to this email.`}
             />
           )}
-          <button type="submit" disabled={isSubmitting} className="btn btn-primary">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn btn-primary"
+          >
             {isSubmitting ? "Sending…" : "Send application"}
           </button>
         </div>
